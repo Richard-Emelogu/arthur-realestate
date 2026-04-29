@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel — Arthur Real Estate Ltd</title>
+  <link rel="icon" href="/logo.jpg" type="image/jpeg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script type="module" src="/src/admin.ts"></script>
+  <style>body { background: #0f0f0f; }</style>
+</head>
+<body>
+
+<!-- MOBILE NAV -->
+<nav id="mobile-nav">
+  <button class="mob-close" id="mob-close">✕</button>
+  <a href="index.html">Home</a>
+  <a href="listings.html">Listings</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="admin.html" class="admin-nav-link">Admin Login</a>
+</nav>
+
+<!-- HAMBURGER FOR MOBILE -->
+<button class="hamburger" id="hamburger" aria-label="Menu">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- ─── LOGIN SCREEN ──────────────────────────────────────────────────────── -->
+<div id="login-screen" style="display:none;">
+  <div class="login-card">
+    <img src="/logo.jpg" alt="Arthur Real Estate Ltd" class="login-logo"/>
+    <h1>Admin Panel</h1>
+    <p class="login-sub">Arthur Real Estate Ltd</p>
+    <div class="login-tabs">
+      <button class="login-tab active" data-tab="signin">Sign In</button>
+      <button class="login-tab" data-tab="signup">Sign Up</button>
+    </div>
+    <div class="login-err" id="login-err"></div>
+    
+    <!-- Sign In Form -->
+    <form id="login-form" class="login-tab-content active">
+      <div class="adm-fg">
+        <label for="login-email">Email/Name</label>
+        <input type="text" id="login-email" placeholder="your@email.com" required/>
+      </div>
+      <div class="adm-fg">
+        <label for="login-pass">Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="login-pass" placeholder="••••••••" required autocomplete="current-password"/>
+          <button type="button" class="password-toggle" id="toggle-pass">👁️</button>
+        </div>
+      </div>
+      <button type="submit" id="login-btn" class="btn-primary" style="width:100%;justify-content:center;margin-top:0.5rem;">Sign In →</button>
+    </form>
+    
+    <!-- Sign Up Form -->
+    <form id="signup-form" class="login-tab-content">
+      <div class="adm-fg">
+        <label for="signup-name">Name/Phone</label>
+        <input type="text" id="signup-name" placeholder="Your name or phone" required/>
+      </div>
+      <div class="adm-fg">
+        <label for="signup-email">Email Address</label>
+        <input type="email" id="signup-email" placeholder="your@email.com" required/>
+      </div>
+      <div class="adm-fg">
+        <label for="signup-pass">Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="signup-pass" placeholder="••••••••" required/>
+          <button type="button" class="password-toggle" id="toggle-signup-pass">👁️</button>
+        </div>
+      </div>
+      <button type="submit" id="signup-btn" class="btn-primary" style="width:100%;justify-content:center;margin-top:0.5rem;">Create Account →</button>
+    </form>
+    
+    <p style="font-size:0.72rem;color:var(--color-ash);text-align:center;margin-top:1.5rem;">
+      <a href="index.html" style="color:var(--color-crimson);text-decoration:none;">← Back to website</a>
+    </p>
+  </div>
+</div>
+
+<!-- ─── ADMIN APP ─────────────────────────────────────────────────────────── -->
+<div id="admin-app" style="display:none;">
+
+  <!-- Top bar -->
+  <div class="adm-topbar">
+    <div class="adm-topbar-brand">
+      <img src="/logo.jpg" alt="Arthur Real Estate Ltd" class="adm-topbar-logo"/>
+      <div>
+        <div class="adm-topbar-title">Admin Panel</div>
+        <div id="welcome-msg" style="font-size:0.7rem;color:var(--color-ash);margin-top:0.2rem;"></div>
+      </div>
+      <span class="adm-topbar-tag">Property Manager</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="index.html" target="_blank" style="font-size:0.7rem;color:var(--color-ash);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s;" onmouseover="this.style.color='var(--color-white)'" onmouseout="this.style.color='var(--color-ash)'">↗ View Site</a>
+      <button id="logout-btn" class="adm-btn adm-btn-edit">Sign Out</button>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div class="adm-main">
+    <div class="adm-header">
+      <h2>Properties</h2>
+      <div class="adm-header-right">
+        <input type="search" id="search-input" class="adm-search" placeholder="Search by name, location…"/>
+        <button id="add-prop-btn" class="adm-btn adm-btn-primary">+ Add Property</button>
+      </div>
+    </div>
+
+    <!-- Property list -->
+    <div id="prop-list"></div>
+
+    <!-- Help text -->
+    <div style="margin-top:2rem;padding:1.5rem;background:var(--color-ink-2);border:1px solid var(--color-border-dark);">
+      <p style="font-size:0.75rem;color:var(--color-ash);line-height:1.8;">
+        <strong style="color:var(--color-crimson);">Hero Slideshow</strong> — Toggle <em>Show in Hero Slideshow</em> on a property to display its cover image in the homepage hero.<br>
+        <strong style="color:var(--color-crimson);">Featured</strong> — Toggle <em>Featured Property</em> to show it in the homepage featured listings section.<br>
+        <strong style="color:var(--color-crimson);">Videos</strong> — Uploading a video adds a ▶ Play Video button on the listings page. Max 200MB, MP4 recommended.<br>
+        <strong style="color:var(--color-crimson);">Images</strong> — First uploaded image becomes the cover photo. Add multiple for a gallery effect.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── ADD / EDIT PROPERTY FORM ──────────────────────────────────────────── -->
+<div id="prop-form-overlay">
+  <div class="adm-form-card">
+    <h2>
+      <span id="form-title">Add New Property</span>
+      <button class="adm-form-close" id="form-cancel">✕</button>
+    </h2>
+
+    <form id="prop-form" novalidate>
+
+      <!-- Basic Info -->
+      <div class="adm-section-label">Basic Information</div>
+      <div class="adm-fg">
+        <label for="f-name">Property Name / Title *</label>
+        <input type="text" id="f-name" placeholder="e.g. 5-Bedroom Executive Duplex" required/>
+      </div>
+      <div class="form-2col">
+        <div class="adm-fg">
+          <label for="f-price">Price *</label>
+          <input type="text" id="f-price" placeholder="e.g. ₦85,000,000 or ₦250,000/mo" required/>
+        </div>
+        <div class="adm-fg">
+          <label for="f-location">Location *</label>
+          <input type="text" id="f-location" placeholder="e.g. GRA Aba, Abia State" required/>
+        </div>
+      </div>
+      <div class="form-3col">
+        <div class="adm-fg">
+          <label for="f-type">Property Type *</label>
+          <select id="f-type">
+            <option value="sale">For Sale</option>
+            <option value="rent">For Rent</option>
+            <option value="land">Land</option>
+          </select>
+        </div>
+        <div class="adm-fg">
+          <label for="f-status">Status *</label>
+          <select id="f-status">
+            <option value="available">Available</option>
+            <option value="sold">Sold / Let</option>
+          </select>
+        </div>
+        <div class="adm-fg">
+          <label for="f-size">Size *</label>
+          <input type="text" id="f-size" placeholder="e.g. 450 sqm" required/>
+        </div>
+      </div>
+      <div class="form-2col">
+        <div class="adm-fg">
+          <label for="f-beds">Bedrooms</label>
+          <input type="number" id="f-beds" placeholder="e.g. 5" min="0"/>
+        </div>
+        <div class="adm-fg">
+          <label for="f-baths">Bathrooms</label>
+          <input type="number" id="f-baths" placeholder="e.g. 4" min="0"/>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="adm-section-label">Description &amp; Features</div>
+      <div class="adm-fg">
+        <label for="f-desc">Property Description</label>
+        <textarea id="f-desc" rows="4" placeholder="Describe the property — location highlights, condition, standout features…"></textarea>
+      </div>
+      <div class="adm-fg">
+        <label for="f-features">Key Features <span style="font-size:0.62rem;color:var(--color-ash);text-transform:none;letter-spacing:0;">(comma-separated)</span></label>
+        <input type="text" id="f-features" placeholder="e.g. Swimming Pool, Boys Quarters, Fitted Kitchen, 24hr Security"/>
+      </div>
+
+      <!-- Visibility -->
+      <div class="adm-section-label">Visibility Settings</div>
+      <div class="adm-check-row">
+        <input type="checkbox" id="f-hero-feature"/>
+        <label for="f-hero-feature">🖼 Show in Hero Slideshow (homepage background photos)</label>
+      </div>
+      <div class="adm-check-row">
+        <input type="checkbox" id="f-featured"/>
+        <label for="f-featured">⭐ Featured Property (shown in homepage featured listings)</label>
+      </div>
+
+      <!-- Images -->
+      <div class="adm-section-label">Property Images</div>
+      <div class="upload-area">
+        <input type="file" id="f-images" accept="image/*" multiple/>
+        <div class="upload-area-icon">🖼</div>
+        <div class="upload-area-text">
+          <strong style="color:var(--color-white);">Click to upload images</strong><br>
+          JPG, PNG, WebP — up to 10MB each · First image = cover photo
+        </div>
+      </div>
+      <div class="adm-prog" id="img-progress">
+        <div class="adm-prog-label"></div>
+        <div class="adm-prog-bar"><div class="adm-prog-inner"></div></div>
+      </div>
+      <div id="image-previews"></div>
+
+      <!-- Video -->
+      <div class="adm-section-label">Property Video <span style="font-size:0.62rem;color:var(--color-ash);text-transform:none;letter-spacing:0;">(optional — max 200MB, MP4 recommended)</span></div>
+      <div class="upload-area">
+        <input type="file" id="f-video" accept="video/*"/>
+        <div class="upload-area-icon">🎥</div>
+        <div class="upload-area-text">
+          <strong style="color:var(--color-white);">Click to upload a video tour</strong><br>
+          MP4, MOV, WebM · A ▶ Play Video button will appear on the listing card
+        </div>
+      </div>
+      <div class="adm-prog" id="vid-progress">
+        <div class="adm-prog-label"></div>
+        <div class="adm-prog-bar"><div class="adm-prog-inner"></div></div>
+      </div>
+      <div id="video-preview" style="margin-top:0.75rem;"></div>
+
+      <!-- Footer -->
+      <div class="adm-form-footer">
+        <button type="button" id="form-cancel-2" class="adm-btn adm-btn-edit" onclick="document.getElementById('form-cancel').click()">Cancel</button>
+        <button type="submit" id="form-save" class="adm-btn adm-btn-primary" style="min-width:140px;">Save Property</button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

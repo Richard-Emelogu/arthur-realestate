@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Property Listings — Arthur Real Estate Ltd</title>
+  <link rel="icon" href="/logo.jpg" type="image/jpeg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script type="module" src="/src/listings.ts"></script>
+</head>
+<body>
+
+<nav id="mobile-nav">
+  <button class="mob-close" id="mob-close">✕</button>
+  <a href="index.html">Home</a>
+  <a href="listings.html">Listings</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="admin.html" class="admin-nav-link">Admin Login</a>
+</nav>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="/logo.jpg" alt="Arthur Real Estate Ltd"/>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="listings.html" class="active">Listings</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="nav-enquire">Enquire Now</a></li>
+    <li><a href="admin.html" class="nav-admin">Admin</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-hero">
+  <div class="ph-inner">
+    <div class="ph-crumb"><a href="index.html">Home</a> ›  Listings</div>
+    <h1>Property <em>Listings</em></h1>
+    <p>Browse our verified portfolio — residential, rental, and land across Aba, Abia State.</p>
+  </div>
+</div>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="filter-bar">
+      <button class="fb active" data-filter="all">All Properties</button>
+      <button class="fb" data-filter="sale">For Sale</button>
+      <button class="fb" data-filter="rent">For Rent</button>
+      <button class="fb" data-filter="land">Land</button>
+    </div>
+    <div class="listings-grid" id="listings-grid"></div>
+    <div style="text-align:center;margin-top:4rem;padding-top:4rem;border-top:1px solid var(--color-border-dark);">
+      <p style="color:var(--color-ash);margin-bottom:1.5rem;font-size:0.9rem;">Don't see the right fit? We have off-market properties too.</p>
+      <a href="contact.html" class="btn-primary">Request Custom Search →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="index.html"><img class="footer-logo" src="/logo.jpg" alt="Arthur Real Estate Ltd"/></a>
+      <div class="footer-tagline">Property Sales &amp; Management · Aba, Abia State</div>
+      <p class="footer-desc">Trusted property partner in Aba, Abia State since 2012.</p>
+    </div>
+    <div class="footer-col"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="listings.html">Listings</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Types</h4><ul><li><a href="#">For Sale</a></li><li><a href="#">For Rent</a></li><li><a href="#">Land</a></li></ul></div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="fc-row"><span class="fc-ico">📍</span><span class="fc-val">5 Nicholas Avenue, Aba, Abia State</span></div>
+      <div class="fc-row"><span class="fc-ico">📞</span><span class="fc-val"><a href="tel:07086180415">0708 618 0415</a></span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Arthur Real Estate Ltd. All rights reserved.</p>
+    <p>Aba, Abia State, Nigeria</p>
+  </div>
+</footer>
+</body>
+</html>

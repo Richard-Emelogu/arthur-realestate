@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+  <title>Arthur Real Estate Ltd — Property Sales, Management & Consultancy in Aba</title>
+  <meta name="description" content="Arthur Real Estate Ltd. Property Sales, Marketing, Management Consultants, Real Estate Agents and General Contractors in Aba, Abia State, Nigeria."/>
+  <link rel="icon" href="/logo.jpg" type="image/jpeg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:1.25rem;">
+    <img class="loader-logo-img" src="/logo.jpg" alt="Arthur Real Estate Ltd"/>
+    <span class="loader-sub">Property Sales &amp; Management · Aba, Abia State</span>
+  </div>
+  <div class="loader-bar-wrap"><div class="loader-bar" id="loader-bar"></div></div>
+</div>
+
+<!-- MOBILE NAV -->
+<nav id="mobile-nav">
+  <button class="mob-close" id="mob-close">✕</button>
+  <a href="index.html">Home</a>
+  <a href="listings.html">Listings</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="admin.html" class="admin-nav-link">Admin Login</a>
+</nav>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="/logo.jpg" alt="Arthur Real Estate Ltd"/>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="listings.html">Listings</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="nav-enquire">Enquire Now</a></li>
+    <li><a href="admin.html" class="nav-admin">Admin</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO — slideshow fills background, text on top -->
+<section id="hero">
+  <!-- Background Video -->
+  <video id="hero-video" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
+    <source src="public/commodity4.MP4" type="video/mp4"/>
+  </video>
+  <!-- Slideshow populated by JS from Firebase -->
+  <div id="hero-slideshow-bg"></div>
+  <div class="hero-bg-grid"></div>
+  <div class="hero-vignette"></div>
+
+  <!-- Dot navigation -->
+  <div id="hero-dots"></div>
+
+  <!-- Centered text content -->
+  <div class="hero-content">
+    <div class="hero-tag" id="hero-tag">
+      <div class="hero-tag-line"></div>
+      <span class="hero-tag-text">Aba's Premier Real Estate Firm · Est. Abia State</span>
+    </div>
+    <h1 class="hero-heading" id="hero-heading"></h1>
+    <p class="hero-sub" id="hero-sub">Property sales, marketing, management consulting and general contracting across Aba and Abia State — handled by people who know every street.</p>
+    <div class="hero-actions" id="hero-actions">
+      <a href="listings.html" class="btn-primary">View Properties →</a>
+      <a href="contact.html" class="btn-outline">Free Consultation</a>
+    </div>
+    <div class="hero-stats-bar" id="hero-stats">
+      <div class="hstat">
+        <div class="hstat-num"><span data-count="500" data-suffix="+">0+</span></div>
+        <div class="hstat-label">Properties Sold</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num"><span data-count="12" data-suffix="+">0+</span></div>
+        <div class="hstat-label">Years Experience</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num"><span data-count="98" data-suffix="%">0%</span></div>
+        <div class="hstat-label">Client Satisfaction</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num"><span data-count="200" data-suffix="+">0+</span></div>
+        <div class="hstat-label">Happy Families</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-sec">
+  <div class="marquee-track">
+    <span class="mi"><span class="ms"></span>Property Sales &amp; Marketing</span>
+    <span class="mi"><span class="ms"></span>Property Management</span>
+    <span class="mi"><span class="ms"></span>Real Estate Consultancy</span>
+    <span class="mi"><span class="ms"></span>General Contractors</span>
+    <span class="mi"><span class="ms"></span>Land Acquisition</span>
+    <span class="mi"><span class="ms"></span>Property Valuation</span>
+    <span class="mi"><span class="ms"></span>Legal Documentation</span>
+    <span class="mi"><span class="ms"></span>Investment Advisory</span>
+    <span class="mi"><span class="ms"></span>Property Sales &amp; Marketing</span>
+    <span class="mi"><span class="ms"></span>Property Management</span>
+    <span class="mi"><span class="ms"></span>Real Estate Consultancy</span>
+    <span class="mi"><span class="ms"></span>General Contractors</span>
+    <span class="mi"><span class="ms"></span>Land Acquisition</span>
+    <span class="mi"><span class="ms"></span>Property Valuation</span>
+    <span class="mi"><span class="ms"></span>Legal Documentation</span>
+    <span class="mi"><span class="ms"></span>Investment Advisory</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="sec" style="background:var(--color-ink-2);">
+  <div class="wrap">
+    <div class="svc-header">
+      <div>
+        <div class="sec-eyebrow rv"><div class="ey-line"></div><span class="ey-text">What We Do</span></div>
+        <h2 class="sec-title rv d1">Full-Spectrum<br><em>Property Services</em></h2>
+      </div>
+      <p class="sec-desc rv d2">From first enquiry to final key handover — every aspect of real estate handled with the professionalism Aba deserves.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card rv"><div class="svc-num">01</div><h3>Residential Sales</h3><p>Premium homes, duplexes and apartments across Aba with verified titles and transparent pricing.</p><span class="svc-arrow">→</span></div>
+      <div class="svc-card rv d1"><div class="svc-num">02</div><h3>Property Marketing</h3><p>Strategic exposure for your property — reaching serious buyers through targeted campaigns.</p><span class="svc-arrow">→</span></div>
+      <div class="svc-card rv d2"><div class="svc-num">03</div><h3>Management Consulting</h3><p>Expert advisory on property investment, portfolio management and real estate strategy.</p><span class="svc-arrow">→</span></div>
+      <div class="svc-card rv"><div class="svc-num">04</div><h3>Land Acquisition</h3><p>Clean-titled plots across Aba and Abia State, verified and documented for immediate development.</p><span class="svc-arrow">→</span></div>
+      <div class="svc-card rv d1"><div class="svc-num">05</div><h3>General Contracting</h3><p>End-to-end construction management from groundbreaking to finishing — on time, on budget.</p><span class="svc-arrow">→</span></div>
+      <div class="svc-card rv d2"><div class="svc-num">06</div><h3>Property Management</h3><p>Complete tenant management, maintenance coordination and rent collection for landlords.</p><span class="svc-arrow">→</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED LISTINGS — populated by JS -->
+<section class="sec listings-sec">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem;flex-wrap:wrap;gap:1.5rem;">
+      <div>
+        <div class="sec-eyebrow rv"><div class="ey-line"></div><span class="ey-text">Featured Properties</span></div>
+        <h2 class="sec-title rv d1">Curated <em>Listings</em></h2>
+      </div>
+      <a href="listings.html" class="btn-outline rv d2">See All →</a>
+    </div>
+    <div id="home-listings" class="listings-grid">
+      <!-- JS populates this from Firebase -->
+      <div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--color-ash);">
+        <div style="width:32px;height:32px;border:2px solid var(--color-crimson);border-top-color:transparent;border-radius:50%;animation:hspin 0.8s linear infinite;margin:0 auto 1rem;"></div>
+        Loading featured properties…
+      </div>
+    </div>
+    <style>@keyframes hspin{to{transform:rotate(360deg)}}</style>
+  </div>
+</section>
+
+<!-- SPLIT — WHY CHOOSE US -->
+<div class="split-sec">
+  <div class="split-grid">
+    <div class="split-visual">
+      <div class="split-visual-bg"></div>
+      <div class="split-visual-grid"></div>
+      <div class="split-logo-display rv">
+        <img src="/logo.jpg" alt="Arthur Real Estate Ltd"/>
+        <div class="split-stat-pair">
+          <div><div class="split-snum" data-count="500" data-suffix="+">0+</div><div class="split-slabel">Properties</div></div>
+          <div><div class="split-snum" data-count="12" data-suffix=" yrs">0</div><div class="split-slabel">Experience</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="split-content">
+      <div>
+        <div class="sec-eyebrow rv"><div class="ey-line"></div><span class="ey-text">Why Arthur RE</span></div>
+        <h2 class="sec-title rv d1">Trusted Because<br><em>We Earn It</em></h2>
+        <p class="sec-desc rv d2" style="margin-bottom:0;">Over a decade of honest deals, clean documentation and people-first service in Aba.</p>
+      </div>
+      <div class="pillars rv d3">
+        <div class="pillar"><span class="pillar-n">01</span><div><h4>Deep Local Knowledge</h4><p>We know every street, every neighbourhood and every emerging hotspot in Aba and Abia State.</p></div></div>
+        <div class="pillar"><span class="pillar-n">02</span><div><h4>Verified, Clean Titles</h4><p>Every listing undergoes thorough title verification — no surprises after you sign.</p></div></div>
+        <div class="pillar"><span class="pillar-n">03</span><div><h4>Zero Hidden Fees</h4><p>Transparent pricing from the first conversation to the final key handover. Always.</p></div></div>
+        <div class="pillar"><span class="pillar-n">04</span><div><h4>Lifetime Client Support</h4><p>Our relationship doesn't end at closing. We remain your property partner for as long as you need.</p></div></div>
+      </div>
+      <a href="about.html" class="btn-primary rv" style="align-self:flex-start;">Our Full Story →</a>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="sec testi-sec">
+  <div class="wrap">
+    <div class="sec-eyebrow rv"><div class="ey-line" style="background:#C0282D;"></div><span class="ey-text" style="color:#C0282D;">Client Stories</span></div>
+    <h2 class="sec-title on-light rv d1" style="margin-bottom:3rem;">What Our <em>Clients Say</em></h2>
+    <div class="testi-grid">
+      <div class="testi-card rv"><div class="testi-q">"</div><div class="testi-stars">★★★★★</div><p class="testi-text">"Arthur Real Estate made finding our family home completely seamless. They understood exactly what we needed and delivered beyond our expectations."</p><div class="testi-author"><div class="testi-av">C</div><div><div class="testi-name">Chukwuemeka Obi</div><div class="testi-role">Homeowner · GRA Aba</div></div></div></div>
+      <div class="testi-card rv d1"><div class="testi-q">"</div><div class="testi-stars">★★★★★</div><p class="testi-text">"I invested in land through Arthur RE and the title documentation was clean, fast and stress-free. Their guidance throughout the entire process was exceptional."</p><div class="testi-author"><div class="testi-av">A</div><div><div class="testi-name">Adaeze Nwosu</div><div class="testi-role">Property Investor · Lagos</div></div></div></div>
+      <div class="testi-card rv d2"><div class="testi-q">"</div><div class="testi-stars">★★★★★</div><p class="testi-text">"They rented my properties within two weeks and handle all tenant issues professionally. Best property management experience in Aba."</p><div class="testi-author"><div class="testi-av">U</div><div><div class="testi-name">Uche Onyekachi</div><div class="testi-role">Landlord · Aba South</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sec-sm cta-sec">
+  <div class="wrap">
+    <div class="cta-inner">
+      <h2 class="rv">Ready to Find Your<br><em>Perfect Property?</em></h2>
+      <div class="cta-btns">
+        <a href="listings.html" class="btn-primary rv d1">Browse Listings →</a>
+        <a href="contact.html" class="btn-outline rv d2">Book Free Consult</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="index.html"><img class="footer-logo" src="/logo.jpg" alt="Arthur Real Estate Ltd"/></a>
+      <div class="footer-tagline">Property Sales &amp; Management · Aba, Abia State</div>
+      <p class="footer-desc">Your trusted partner for property sales, marketing, management consulting and general contracting in Aba since 2012.</p>
+    </div>
+    <div class="footer-col"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="listings.html">Listings</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="listings.html">Residential Sales</a></li><li><a href="listings.html">Property Rentals</a></li><li><a href="listings.html">Land Acquisition</a></li><li><a href="contact.html">Consulting</a></li><li><a href="contact.html">General Contracting</a></li></ul></div>
+    <div class="footer-col">
+      <h4>Get in Touch</h4>
+      <div class="fc-row"><span class="fc-ico">📍</span><span class="fc-val">5 Nicholas Avenue, Aba, 450102, Abia State, Nigeria</span></div>
+      <div class="fc-row"><span class="fc-ico">📞</span><span class="fc-val"><a href="tel:07086180415">0708 618 0415</a></span></div>
+      <div class="fc-row"><span class="fc-ico">🕐</span><span class="fc-val">Mon–Fri: 8am–6pm · Sat: 9am–4pm</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Arthur Real Estate Ltd. All rights reserved. · Aba, Abia State, Nigeria</p>
+    <p><a href="tel:07086180415" style="color:var(--color-crimson);text-decoration:none;">0708 618 0415</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

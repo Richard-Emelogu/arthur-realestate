@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Placeholder Images</title>
+</head>
+<body>
+<h1>Image Generator</h1>
+<p>Open browser console and run the script to generate placeholder images</p>
+
+<script>
+// Generate placeholder images
+function createPlaceholder(filename, text, bgColor = '#0D0D0D', textColor = '#FFFFFF') {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1200;
+    canvas.height = 600;
+    const ctx = canvas.getContext('2d');
+    
+    // Background
+    ctx.fillStyle = bgColor;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    // Gradient overlay
+    const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    gradient.addColorStop(0, 'rgba(192,40,45,0.3)');
+    gradient.addColorStop(1, 'rgba(0,0,0,0.5)');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    // Text
+    ctx.fillStyle = textColor;
+    ctx.font = 'bold 72px Arial';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.shadowColor = 'rgba(0,0,0,0.7)';
+    ctx.shadowBlur = 20;
+    ctx.shadowOffsetX = 2;
+    ctx.shadowOffsetY = 2;
+    ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+    
+    // Convert to blob and download
+    canvas.toBlob(blob => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+    }, 'image/png');
+}
+
+// Generate all images
+console.log('Generating images...');
+createPlaceholder('house1.png', 'HOUSE 1\nPREMIUM HOME', '#1a472a', '#FFFFFF');
+setTimeout(() => createPlaceholder('house2.png', 'HOUSE 2\nLUXURY VILLA', '#2d1f3d', '#FFFFFF'), 500);
+setTimeout(() => createPlaceholder('house3.png', 'HOUSE 3\nMODERN DUPLEX', '#3d2f1a', '#FFFFFF'), 1000);
+setTimeout(() => createPlaceholder('house4.png', 'HOUSE 4\nSPACIOUS APARTMENT', '#1a2d3d', '#FFFFFF'), 1500);
+
+console.log('Check your downloads folder!');
+</script>
+</body>
+</html>
