@@ -2,7 +2,7 @@ import './styles.css'
 import { liveHeroProperties, liveProperties } from './propertyService'
 import type { Property } from './types'
 
-//LOADER 
+//Loader used for welcome page
 function initLoader(): Promise<void> {
   return new Promise(resolve => {
     const loader = document.getElementById('loader')
@@ -19,63 +19,53 @@ function initLoader(): Promise<void> {
     }, 40)
   })
 }
-// NAVBAR
+
+//Navbar used hamburger for mobile
 function initNavbar(): void {
-  const nav = document.getElementById('navbar')
+  const nav       = document.getElementById('navbar')
   const hamburger = document.getElementById('hamburger')
   const mobileNav = document.getElementById('mobile-nav')
-  const mobClose = document.getElementById('mob-close')
+  const mobClose  = document.getElementById('mob-close')
 
-  if (!nav || !hamburger || !mobileNav) return
+  if (!nav) return
 
-  // Navbar scroll effect
+  // Scroll effect
   window.addEventListener('scroll', () => {
     nav.classList.toggle('scrolled', scrollY > 60)
-  })
+  }, { passive: true })
 
-  // OPEN MENU
+  // Open menu — uses 'open' to match CSS
   function openMenu() {
-    mobileNav.classList.add('open')
+    mobileNav?.classList.add('open')
+    hamburger?.classList.add('open')   // triggers X animation for closing hamburger
     document.body.style.overflow = 'hidden'
-
-    hamburger.classList.add('active')
   }
 
-  // CLOSE MENU
+  // Close menu
   function closeMenu() {
-    mobileNav.classList.remove('open')
+    mobileNav?.classList.remove('open')
+    hamburger?.classList.remove('open')
     document.body.style.overflow = ''
-
-    hamburger.classList.remove('active')
   }
 
-  // Hamburger click
-  hamburger.addEventListener('click', openMenu)
-
-  // X close button
+  hamburger?.addEventListener('click', openMenu)
   mobClose?.addEventListener('click', closeMenu)
 
-  // Close when clicking links
-  document.querySelectorAll('#mobile-nav a').forEach(link => {
-    link.addEventListener('click', closeMenu)
+  // Close on link click
+  mobileNav?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu))
+
+  // Close on backdrop tap
+  mobileNav?.addEventListener('click', e => {
+    if (e.target === mobileNav) closeMenu()
   })
 
-  // Close when tapping outside
-  mobileNav.addEventListener('click', (e) => {
-    if (e.target === mobileNav) {
-      closeMenu()
-    }
-  })
-
-  // ESC key support
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeMenu()
-    }
+  // Close on ESC
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeMenu()
   })
 }
 
-// TYPEWRITER Function
+// ─── TYPEWRITER ──────────────────────────────────────────────────────────────
 function typewriter(el: HTMLElement, text: string, onDone: () => void): void {
   let i = 0
   function tick() {
@@ -84,32 +74,41 @@ function typewriter(el: HTMLElement, text: string, onDone: () => void): void {
       i++
       const prev = text[i - 2] ?? ''
       setTimeout(tick, prev === ',' ? 260 : prev === '\n' ? 320 : 46)
-    } else { onDone() }
+    } else {
+      onDone()
+    }
   }
   setTimeout(tick, 300)
 }
 
-// HERO SLIDESHOW 
-let slideIdx = 0
+// ─── HERO SLIDESHOW ──────────────────────────────────────────────────────────
+let slideIdx   = 0
 let slideTimer: ReturnType<typeof setInterval> | null = null
 
 function buildFallback(): void {
   const bg = document.getElementById('hero-slideshow-bg')
   if (!bg) return
-  bg.innerHTML = `<div class="hero-slide active"><div class="slide-placeholder"></div><div class="slide-overlay"></div></div>`
+  bg.innerHTML = `
+    <div class="hero-slide active">
+      <div class="slide-placeholder"></div>
+      <div class="slide-overlay"></div>
+    </div>`
 }
 
 function initSlideshow(props: Property[]): void {
   if (slideTimer) { clearInterval(slideTimer); slideTimer = null }
   slideIdx = 0
+
   const bg   = document.getElementById('hero-slideshow-bg')
   const dots = document.getElementById('hero-dots')
   if (!bg || !dots) return
+
   if (!props.length) { buildFallback(); dots.innerHTML = ''; return }
 
   bg.innerHTML = props.map((p, i) => {
-    const img = p.images?.[0] || ''
-    const badge = p.type === 'sale' ? 'For Sale' : p.type === 'rent' ? 'For Rent' : 'Land'
+    const img   = p.images?.[0] || ''
+    const badge = p.type === 'sale' ? 'For Sale'
+                : p.type === 'rent' ? 'For Rent' : 'Land'
     return `
     <div class="hero-slide${i === 0 ? ' active' : ''}">
       ${img
@@ -126,10 +125,12 @@ function initSlideshow(props: Property[]): void {
   }).join('')
 
   dots.innerHTML = props.map((_, i) =>
-    `<button class="hero-dot${i === 0 ? ' active' : ''}" data-i="${i}"></button>`).join('')
+    `<button class="hero-dot${i === 0 ? ' active' : ''}" data-i="${i}" aria-label="Slide ${i + 1}"></button>`
+  ).join('')
 
   dots.querySelectorAll('.hero-dot').forEach(btn =>
-    btn.addEventListener('click', () => goSlide(Number((btn as HTMLElement).dataset.i))))
+    btn.addEventListener('click', () => goSlide(Number((btn as HTMLElement).dataset.i)))
+  )
 
   if (props.length > 1) {
     slideTimer = setInterval(() => goSlide((slideIdx + 1) % props.length), 5500)
@@ -137,53 +138,46 @@ function initSlideshow(props: Property[]): void {
 }
 
 function goSlide(n: number): void {
-  document.querySelectorAll('.hero-slide')[slideIdx]?.classList.remove('active')
-  document.querySelectorAll('.hero-dot')[slideIdx]?.classList.remove('active')
+  const slides = document.querySelectorAll('.hero-slide')
+  const dots   = document.querySelectorAll('.hero-dot')
+  slides[slideIdx]?.classList.remove('active')
+  dots[slideIdx]?.classList.remove('active')
   slideIdx = n
-  document.querySelectorAll('.hero-slide')[slideIdx]?.classList.add('active')
-  document.querySelectorAll('.hero-dot')[slideIdx]?.classList.add('active')
+  slides[slideIdx]?.classList.add('active')
+  dots[slideIdx]?.classList.add('active')
 }
 
-//TOUCH SWIPE FOR HERO SLIDESHOW 
-function initSwipeSupport(): void {
+// ─── TOUCH SWIPE for hero ────────────────────────────────────────────────────
+function initSwipe(): void {
   const hero = document.getElementById('hero')
   if (!hero) return
-
   let startX = 0
-  let endX = 0
-
-  hero.addEventListener('touchstart', (e) => {
-    startX = e.touches[0].clientX
-  }, { passive: true })
-
-  hero.addEventListener('touchend', (e) => {
-    endX = e.changedTouches[0].clientX
-    const diff = startX - endX
-    const threshold = 50
-
-    if (Math.abs(diff) > threshold) {
-      const slides = document.querySelectorAll('.hero-slide')
-      if (diff > 0 && slideIdx < slides.length - 1) {
-        goSlide(slideIdx + 1)
-      } else if (diff < 0 && slideIdx > 0) {
-        goSlide(slideIdx - 1)
-      }
+  hero.addEventListener('touchstart', e => { startX = e.touches[0].clientX }, { passive: true })
+  hero.addEventListener('touchend', e => {
+    const diff = startX - e.changedTouches[0].clientX
+    const total = document.querySelectorAll('.hero-slide').length
+    if (Math.abs(diff) > 50) {
+      goSlide(diff > 0
+        ? Math.min(slideIdx + 1, total - 1)
+        : Math.max(slideIdx - 1, 0))
     }
   }, { passive: true })
 }
 
-// FEATURED LISTINGS ON HOME PAGE
+// ─── FEATURED LISTINGS ───────────────────────────────────────────────────────
 function renderFeaturedCard(p: Property): string {
   const badge = p.type === 'sale'
     ? '<span class="prop-badge b-sale">For Sale</span>'
     : p.type === 'rent'
     ? '<span class="prop-badge b-rent">For Rent</span>'
     : '<span class="prop-badge b-land">Land</span>'
+
   const img = p.images?.[0]
-    ? `<img src="${p.images[0]}" alt="${p.name}" class="slide-img" style="width:100%;height:100%;object-fit:cover;"/>`
+    ? `<img src="${p.images[0]}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;display:block;"/>`
     : `<span style="font-size:3rem">${p.type === 'land' ? '🌿' : '🏡'}</span>`
+
   const specs = [
-    p.beds  ? `<span class="spec">🛏 ${p.beds} Beds</span>` : '',
+    p.beds  ? `<span class="spec">🛏 ${p.beds} Beds</span>`  : '',
     p.baths ? `<span class="spec">🚿 ${p.baths} Baths</span>` : '',
     `<span class="spec">📐 ${p.size}</span>`
   ].filter(Boolean).join('')
@@ -208,19 +202,18 @@ function renderFeaturedCard(p: Property): string {
 function initFeaturedListings(): void {
   const grid = document.getElementById('home-listings')
   if (!grid) return
-
   liveProperties(props => {
     const featured = props.filter(p => p.featured).slice(0, 3)
     grid.innerHTML = featured.length
       ? featured.map(renderFeaturedCard).join('')
       : `<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--color-ash);">
-           No featured properties yet — add some from the
-           <a href="admin.html" style="color:var(--color-crimson)">admin panel</a>.
+           No featured properties yet —
+           <a href="admin.html" style="color:var(--color-crimson);">add some from the admin panel</a>.
          </div>`
   })
 }
 
-// REVEAL
+// ─── SCROLL REVEAL ────────────────────────────────────────────────────────────
 function initReveal(): void {
   const obs = new IntersectionObserver(entries => {
     entries.forEach(e => {
@@ -230,7 +223,7 @@ function initReveal(): void {
   document.querySelectorAll('.rv').forEach(el => obs.observe(el))
 }
 
-//COUNTERS 
+// ─── COUNTERS ─────────────────────────────────────────────────────────────────
 function initCounters(): void {
   const obs = new IntersectionObserver(entries => {
     entries.forEach(e => {
@@ -252,25 +245,25 @@ function initCounters(): void {
   document.querySelectorAll('[data-count]').forEach(el => obs.observe(el))
 }
 
-//BOOT 
+// ─── BOOT ─────────────────────────────────────────────────────────────────────
 async function main() {
   initNavbar()
-  initSwipeSupport()
-  buildFallback() // shows immediately while Firebase loads
+  initSwipe()
+  buildFallback()   // show placeholder background immediately
 
-  // Subscribe to hero images from Firebase (updates live)
-  const unsubHero     = liveHeroProperties(props => initSlideshow(props))
+  // Connect to Firebase hero images (live updates)
+  const unsubHero = liveHeroProperties(props => initSlideshow(props))
 
   await initLoader()
 
-  // Animate hero text in sequence
+  // Animate hero text sequence
   const tag     = document.getElementById('hero-tag')
   const heading = document.getElementById('hero-heading')
   const sub     = document.getElementById('hero-sub')
   const actions = document.getElementById('hero-actions')
   const stats   = document.getElementById('hero-stats')
 
-  if (!heading) return
+  if (!heading) { initReveal(); initCounters(); initFeaturedListings(); return }
 
   tag?.classList.add('in')
 
